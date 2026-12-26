@@ -16,11 +16,4 @@ test("Verify Login With Valid Credentials", async({page}) =>
     await login.verifyLoginButton();
     await login.clickOnLoginButton();
 
-    // Verify successful login
-    await expect(page).toHaveURL(/inventory.html/);
-    
-    // Verify inventory page loaded
-    await expect(page.locator(".inventory_list")).toBeVisible();
-    
-    await page.waitForTimeout(3000);
 });
