@@ -1,21 +1,17 @@
 import {test, expect} from "@playwright/test";
-import {LoginPage} from "../pages/LoginPage";
 import {ProductPage} from "../pages/ProductPage";
 import {CartPage} from "../pages/CartPage";
+import { loginAsStandardUser } from "../utilis/testHelper";
 
-const credentials = JSON.parse(JSON.stringify(require("../config/credentials.json")));
 const testData = JSON.parse(JSON.stringify(require("../config/testData.json")));
 
 test("Verify Cart Page", async({page}) => {
-    const login = new LoginPage(page);
     const product = new ProductPage(page);
     const cart = new CartPage(page);
     const productName = testData.products.product1;
 
     await page.goto(testData.application.url);
-    await login.enterUsername(credentials.standardUser.username);
-    await login.enterPassword(credentials.standardUser.password);
-    await login.clickOnLoginButton();
+    await loginAsStandardUser(page);
 
     await product.addProductToCart(productName);
     await product.clickShopCartIcon();
