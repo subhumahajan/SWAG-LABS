@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:login": "playwright test tests/login.spec.js"
+    "test:smoke": "npx playwright test tests/smoke.spec.js"
   },
   "keywords": [],
   "author": "",
