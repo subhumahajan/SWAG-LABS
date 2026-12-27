@@ -46,7 +46,7 @@ test.describe("Smoke Test Suite", () =>
         await product.addProductToCart(testData.products.product1);
         await expect(page.locator(".shopping_cart_badge")).toHaveText("1");
         await product.clickShopCartIcon();
-        await expect.soft(page).toHaveURL(/cartt/);
+        await expect.soft(page).toHaveURL(/cart/);
         await page.waitForTimeout(2000);
     });
 
