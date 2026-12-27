@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","5954","1. Verify Login With Valid Credentials","chromium","2026-12-27","passed","2026-12-27","Smoke Test Suite","swag-labs.spec.js","",""
+"","11517","3. Verify Cart Page","chromium","2026-12-27","passed","2026-12-27","Smoke Test Suite","swag-labs.spec.js","",""
+"","11258","2. Verify Product Page","chromium","2026-12-27","failed","2026-12-27","Smoke Test Suite","swag-labs.spec.js","",""
+"","5739","4. Verify Checkout Validation","chromium","2026-12-27","passed","2026-12-27","Smoke Test Suite","swag-labs.spec.js","",""
+"","12487","5. Complete Checkout Successfully","chromium","2026-12-27","passed","2026-12-27","Smoke Test Suite","swag-labs.spec.js","",""

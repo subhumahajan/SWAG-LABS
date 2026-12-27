@@ -27,6 +27,7 @@ test.describe("Smoke Test Suite", () =>
         await login.verifyPageTitle();
         await loginAsStandardUser(page);
         await expect(page).toHaveURL(/inventory/);
+        await page.waitForTimeout(2000);
     });
 
     test("2. Verify Product Page", async ({ page }) => {
@@ -40,11 +41,13 @@ test.describe("Smoke Test Suite", () =>
 
         const inventoryNames = await product.getInventoryNames();
         expect(inventoryNames).toContain(testData.products.product4);
+        await page.waitForTimeout(2000);
 
         await product.addProductToCart(testData.products.product1);
         await expect(page.locator(".shopping_cart_badge")).toHaveText("1");
         await product.clickShopCartIcon();
-        await expect(page).toHaveURL(/cart/);
+        await expect.soft(page).toHaveURL(/cartt/);
+        await page.waitForTimeout(2000);
     });
 
     test("3. Verify Cart Page", async ({ page }) => {
@@ -53,11 +56,13 @@ test.describe("Smoke Test Suite", () =>
 
         await product.addProductToCart(productName);
         await product.clickShopCartIcon();
+        await page.waitForTimeout(2000);
 
         await cart.verifyPageUrl();
         await cart.verifyPageTitle();
         await cart.verifyCartItemCount(1);
         await cart.verifyCartItemVisible(productName);
+        await page.waitForTimeout(2000);
 
         const cartItemNames = await cart.getCartItemNames();
         expect(cartItemNames).toContain(productName);
@@ -67,11 +72,13 @@ test.describe("Smoke Test Suite", () =>
 
         await cart.clickContinueShopping();
         await expect(page).toHaveURL(/inventory/);
+        await page.waitForTimeout(2000);
 
         await product.addProductToCart(productName);
         await product.clickShopCartIcon();
         await cart.clickCheckout();
         await expect(page).toHaveURL(/checkout-step-one/);
+        await page.waitForTimeout(2000);
     });
 
     test("4. Verify Checkout Validation", async ({ page }) => {
@@ -79,12 +86,14 @@ test.describe("Smoke Test Suite", () =>
         await product.addProductToCart(testData.products.product1);
         await product.clickShopCartIcon();
         await cart.clickCheckout();
-
+        
+        await page.waitForTimeout(2000);
         await checkout.verifyCheckoutStepUrl();
         await checkout.verifyPageTitle("Checkout: Your Information");
         await checkout.verifyContinueButtonEnabled();
         await checkout.clickContinue();
         await checkout.verifyErrorMessage("Error: First Name is required");
+        await page.waitForTimeout(2000);
     });
 
     test("5. Complete Checkout Successfully", async ({ page }) => {
@@ -93,23 +102,28 @@ test.describe("Smoke Test Suite", () =>
         await product.clickShopCartIcon();
         await cart.clickCheckout();
 
+        await page.waitForTimeout(2000);
         await checkout.enterCustomerDetails(
             testData.customer.firstName,
             testData.customer.lastName,
             testData.customer.postalCode
         );
+        await page.waitForTimeout(2000);
         await checkout.verifyContinueButtonEnabled();
         await checkout.clickContinue();
+        await page.waitForTimeout(2000);
 
         await checkout.verifyCheckoutStepUrl("checkout-step-two");
         await checkout.verifyPageTitle("Checkout: Overview");
         await checkout.verifyOverview();
         await checkout.verifyFinishButtonEnabled();
         await checkout.clickFinish();
+        await page.waitForTimeout(2000);
 
         await checkout.verifyPageTitle("Checkout: Complete!");
         await checkout.verifyOrderComplete();
         await checkout.clickBackHome();
         await expect(page).toHaveURL(/inventory/);
+        await page.waitForTimeout(2000);
     });
 });
