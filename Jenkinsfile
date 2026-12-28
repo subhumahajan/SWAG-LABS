@@ -1,9 +1,9 @@
 pipeline {
     agent any
 
-    triggers {
-        cron('H 2 * * *') // Optional: runs daily around 2:00 AM server time
-    }
+    // triggers {
+    //     cron('H 2 * * *') // Optional: runs daily around 2:00 AM server time
+    // }
 
     stages {
         stage('Checkout') {
@@ -21,7 +21,7 @@ pipeline {
 
         stage('Run Smoke Tests') {
             steps {
-                bat 'npx playwright test tests/swag-labs.spec.js --headed --project=chromium --workers=2'
+                bat 'npx playwright test tests/swag-labs.spec.js --project=chromium --workers=1'
             }
         }
     }
