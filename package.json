@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-
-  "scripts": 
-  {
+  "scripts": {
     "test": "playwright test",
     "test:smoke": "npx playwright test tests/swag-labs.spec.js --project=chromium --workers=1",
     "test:smoke:headed": "npx playwright test tests/swag-labs.spec.js --headed --project=chromium --workers=1",
@@ -13,7 +11,6 @@
     "allure:open": "npx allure open allure-report",
     "test:smoke:allure": "npm run test:smoke; npm run allure:generate; npm run allure:open"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -22,6 +19,7 @@
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "allure-commandline": "^2.46.2",
-    "allure-playwright": "^3.16.0"
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10"
   }
 }

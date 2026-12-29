@@ -21,7 +21,12 @@ pipeline {
 
         stage('Run Smoke Tests') {
             steps {
-                bat 'npx playwright test tests/swag-labs.spec.js --project=chromium --workers=1'
+                withCredentials([
+                    string(credentialsId: 'CRYPTO_SECRET', variable: 'CRYPTO_SECRET'),
+                    string(credentialsId: 'CRYPTO_SALT', variable: 'CRYPTO_SALT')
+                ]) {
+                    bat 'npx playwright test tests/swag-labs.spec.js --project=chromium --workers=1'
+                }
             }
         }
     }

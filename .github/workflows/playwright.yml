@@ -26,6 +26,9 @@ jobs:
         run: npx playwright install chromium
 
       - name: Run Playwright Smoke Tests
+        env:
+          CRYPTO_SECRET: ${{ secrets.CRYPTO_SECRET }}
+          CRYPTO_SALT: ${{ secrets.CRYPTO_SALT }}
         run: npx playwright test tests/swag-labs.spec.js --project=chromium --workers=1
 
       - name: Generate Allure Report
