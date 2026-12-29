@@ -1,0 +1,4 @@
+[2026-12-29 06:54:10] [INFO]  Navigating to https://www.saucedemo.com
+[2026-12-29 06:54:10] [INFO]  Starting Test 4: Verify Checkout Validation
+[2026-12-29 06:54:10] [INFO]  Logging in as standard user with decrypted credentials
+[2026-12-29 06:54:11] [PASS]  Checkout validation error message verified
