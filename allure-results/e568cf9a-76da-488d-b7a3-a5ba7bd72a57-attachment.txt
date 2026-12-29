@@ -1,0 +1,4 @@
+[2026-12-29 07:24:26] [INFO]  Navigating to https://www.saucedemo.com
+[2026-12-29 07:24:26] [INFO]  Starting Test 1: Verify Login With Valid Credentials
+[2026-12-29 07:24:26] [INFO]  Logging in as standard user with decrypted credentials
+[2026-12-29 07:24:27] [PASS]  Login successful and navigated to inventory page

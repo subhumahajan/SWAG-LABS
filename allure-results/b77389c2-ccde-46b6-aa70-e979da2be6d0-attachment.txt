@@ -1,0 +1,5 @@
+[2026-12-29 07:02:50] [INFO]  Navigating to https://www.saucedemo.com
+[2026-12-29 07:02:51] [INFO]  Starting Test 3: Verify Cart Page
+[2026-12-29 07:02:51] [INFO]  Logging in as standard user with decrypted credentials
+[2026-12-29 07:02:51] [INFO]  Removed Sauce Labs Backpack and verified cart is empty
+[2026-12-29 07:02:51] [PASS]  Cart page verified and navigated to checkout
